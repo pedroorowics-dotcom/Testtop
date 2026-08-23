@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CMX SHOP | Premium Digital Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0b;
+            --bg-card: #141417;
+            --bg-input: #1c1c21;
+            --primary: #ffffff;
+            --primary-hover: #e0e0e0;
+            --accent: #3b82f6;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --error: #ef4444;
+            --success: #22c55e;
+            --border: #27272a;
+            --radius: 12px;
+            --transition: all 0.2s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        button { cursor: pointer; border: none; outline: none; transition: var(--transition); font-weight: 600; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .hidden { display: none !important; }
+        .btn { padding: 12px 24px; border-radius: var(--radius); font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: var(--primary); color: var(--bg-dark); }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { background: var(--bg-input); }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--text-muted); }
+        .input-field { width: 100%; padding: 12px 16px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-main); font-size: 15px; transition: var(--transition); }
+        .input-field:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); }
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(10, 10, 11, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+        .nav-wrapper { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 22px; font-weight: 800; letter-spacing: -1px; display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { font-size: 14px; color: var(--text-muted); }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .auth-card { background: var(--bg-card); width: 100%; max-width: 400px; padding: 40px; border-radius: 24px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.4); animation: fadeIn 0.5s ease; }
+        .auth-card h2 { text-align: center; margin-bottom: 30px; font-size: 24px; }
+        .hero { padding: 160px 0 80px; text-align: center; }
+        .hero h1 { font-size: clamp(32px, 8vw, 64px); font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -2px; }
+        .hero p { color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto 40px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; padding-bottom: 80px; }
+        .product-card { background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; transition: var(--transition); cursor: pointer; display: flex; flex-direction: column; }
+        .product-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .product-banner { height: 160px; background: linear-gradient(45deg, #1c1c21, #27272a); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--text-muted); }
+        .product-info { padding: 20px; }
+        .product-category { font-size: 11px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; display: block; }
+        .product-name { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .product-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; height: 40px; overflow: hidden; }
+        .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+        .product-price { font-weight: 700; font-size: 16px; }
+        .dashboard-wrapper { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 70px); margin-top: 70px; }
+        .sidebar { background: var(--bg-card); border-right: 1px solid var(--border); padding: 30px 20px; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-item { margin-bottom: 8px; }
+        .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius); color: var(--text-muted); font-size: 14px; }
+        .sidebar-link:hover, .sidebar-link.active { background: var(--bg-input); color: var(--primary); }
+        .main-content { padding: 40px; }
+        .product-page { padding: 120px 0 60px; }
+        .product-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .product-big-banner { height: 350px; background: linear-gradient(45deg, #1c1c21, #27272a); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--text-muted); border: 1px solid var(--border); }
+        .product-details h1 { font-size: 36px; margin-bottom: 16px; }
+        .product-meta { display: flex; gap: 15px; margin-bottom: 24px; }
+        .meta-badge { padding: 4px 12px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 100px; font-size: 12px; color: var(--text-muted); }
+        .product-full-desc { color: var(--text-muted); margin-bottom: 30px; }
+        @media (max-width: 768px) { .nav-links { display: none; } .product-hero { grid-template-columns: 1fr; } .dashboard-wrapper { grid-template-columns: 1fr; } .sidebar { display: none; } .main-content { padding: 20px; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: var(--bg-card); color: var(--text-main); padding: 16px 24px; border-radius: var(--radius); border-left: 4px solid var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideIn 0.3s ease; min-width: 250px; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo" onclick="navigateTo('home')">CMX <span style="color: var(--accent)">SHOP</span></a>
+            <div class="nav-links">
+                <a href="#" onclick="navigateTo('home')" class="active">Início</a>
+                <a href="#" onclick="navigateTo('home')">Produtos</a>
+                <a href="#">Ofertas</a>
+                <a href="#">Suporte</a>
+            </div>
+            <button id="auth-btn" class="btn btn-outline" style="padding: 8px 16px;">Entrar</button>
+        </div>
+    </header>
+
+    <main id="home" class="page">
+        <section class="hero">
+            <div class="container">
+                <h1>Eleve seu jogo ao <br><span style="color: var(--accent)">próximo nível.</span></h1>
+                <p>A loja definitiva para mod menus de alta performance, estabilidade e segurança.</p>
+                <button class="btn btn-primary" onclick="window.scrollTo({top: 800, behavior: 'smooth'})">Ver produtos</button>
+            </div>
+        </section>
+        <div class="container">
+            <div id="product-grid" class="product-grid"></div>
+        </div>
+    </main>
+
+    <div id="login-page" class="page hidden auth-screen">
+        <div class="auth-card">
+            <div class="logo flex-center" style="justify-content: center; margin-bottom: 20px;">CMX <span style="color: var(--accent)">SHOP</span></div>
+            <h2 style="text-align: center; margin-bottom: 30px;">Bem-vindo de volta</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>E-mail ou Usuário</label>
+                    <input type="text" class="input-field" placeholder="seu@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Senha</label>
+                    <input type="password" class="input-field" placeholder="••••••••" required>
+                </div>
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <a href="#" style="font-size: 12px; color: var(--text-muted)">Esqueci minha senha</a>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Entrar</button>
+            </form>
+            <div class="flex-center" style="margin-top: 25px; gap: 10px; font-size: 14px; color: var(--text-muted);">
+                <span>Não tem conta?</span>
+                <a href="#" style="color: var(--primary); font-weight: 600;">Criar conta</a>
+            </div>
+        </div>
+    </div>
+
+    <main id="product-page" class="page hidden product-page">
+        <div class="container">
+            <div class="product-hero">
+                <div id="prod-banner" class="product-big-banner"></div>
+                <div class="product-details">
+                    <span id="prod-cat" class="product-category"></span>
+                    <h1 id="prod-name"></h1>
+                    <div class="product-meta">
+                        <span id="prod-ver" class="meta-badge"></span>
+                        <span id="prod-compat" class="meta-badge"></span>
+                        <span id="prod-status" class="meta-badge"></span>
+                    </div>
+                    <p id="prod-desc" class="product-full-desc"></p>
+                    <button id="btn-resgatar" class="btn btn-primary" style="width: 100%; max-width: 300px;">RESGATAR AGORA</button>
+                    <div style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px;">
+                        <h3 style="margin-bottom: 10px;">Informações Importantes</h3>
+                        <p style="font-size: 13px; color: var(--text-muted);">
+                            O link de download será disponibilizado em breve. <br>
+                            Certifique-se de que seu dispositivo atenda aos requisitos mínimos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="dashboard" class="page hidden">
+        <div class="dashboard-wrapper">
+            <aside class="sidebar">
+                <div class="logo" style="margin-bottom: 40px;">CMX <span style="color: var(--accent)">USER</span></div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><a href="#" class="sidebar-link active"><span>🏠</span> Perfil</a></li>
+                    <li class="sidebar-item"><a href="#" class="sidebar-link"><span>📦</span> Meus Produtos</a></li>
+                    <li class="sidebar-item"><a href="#" class="sidebar-link"><span>📜</span> Histórico</a></li>
+                    <li class="sidebar-item"><a href="#" class="sidebar-link"><span>⚙️</span> Configurações</a></li>
+                    <li class="sidebar-item" style="margin-top: 40px;"><a href="#" class="sidebar-link" onclick="logout()" style="color: var(--error)"><span>🚪</span> Sair</a></li>
+                </ul>
+            </aside>
+            <main class="main-content">
+                <div class="container">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px;">
+                        <h2>Painel de Controle</h2>
+                        <div id="user-badge" class="meta-badge">Sessão Ativa</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div class="auth-card" style="text-align: center; padding: 20px; box-shadow: none;">
+                            <div style="font-size: 24px; margin-bottom: 10px;">👥</div>
+                            <div style="color: var(--text-muted); font-size: 13px;">Conta</div>
+                            <div style="font-weight: 600;">Usuário CMX</div>
+                        </div>
+                        <div class="auth-card" style="text-align: center; padding: 20px; box-shadow: none;">
+                            <div style="font-size: 24px; margin-bottom: 10px;">💎</div>
+                            <div style="color: var(--text-muted); font-size: 13px;">Planos</div>
+                            <div style="font-weight: 600;">Grátis</div>
+                        </div>
+                        <div class="auth-card" style="text-align: center; padding: 20px; box-shadow: none;">
+                            <div style="font-size: 24px; margin-bottom: 10px;">⚡</div>
+                            <div style="color: var(--text-muted); font-size: 13px;">Status</div>
+                            <div style="font-weight: 600; color: var(--success)">Ativo</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script>
+        const products = [
+            { id: 1, name: "CMX Test Menu", category: "Mod Menu", desc: "Versão de testes com todas as funções básicas habilitadas.", fullDesc: "O CMX Test Menu é a porta de entrada para nossa experiência premium. Esta versão permite que você explore a estabilidade e a performance do nosso motor de mods.", price: "GRÁTIS", status: "Disponível", version: "v1.0.4", compat: "Android 11, 12, 13" },
+            { id: 2, name: "CMX Premium Elite", category: "Full Access", desc: "Acesso total a todas as funcionalidades e atualizações instantâneas.", fullDesc: "O pacote Elite oferece a máxima vantagem competitiva. Inclui bypasses avançados, suporte prioritário e funções exclusivas.", price: "R$ 49,90", status: "Disponível", version: "v2.1.0", compat: "Android 10+" },
+            { id: 3, name: "CMX Legacy", category: "Classic", desc: "Versão estável para dispositivos antigos e compatibilidade máxima.", fullDesc: "Desenvolvido para quem busca estabilidade acima de tudo. O Legacy foca em compatibilidade com hardware mais antigo.", price: "R$ 19,90", status: "Indisponível", version: "v0.9.8", compat: "Android 8, 9" }
+        ];
+
+        let state = { isLoggedIn: false, user: null };
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            if(type === 'error') toast.style.borderLeftColor = 'var(--error)';
+            if(type === 'success') toast.style.borderLeftColor = 'var(--success)';
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card" onclick="openProduct(${p.id})">
+                    <div class="product-banner">CMX ${p.name}</div>
+                    <div class="product-info">
+                        <span class="product-category">${p.category}</span>
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-desc">${p.desc}</div>
+                        <div class="product-footer">
+                            <div class="product-price">${p.price}</div>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;">RESGATAR</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProduct(id) {
+            const p = products.find(x => x.id === id);
+            document.getElementById('prod-banner').innerText = "CMX " + p.name;
+            document.getElementById('prod-name').innerText = p.name;
+            document.getElementById('prod-cat').innerText = p.category;
+            document.getElementById('prod-desc').innerText = p.fullDesc;
+            document.getElementById('prod-ver').innerText = p.version;
+            document.getElementById('prod-compat').innerText = p.compat;
+            document.getElementById('prod-status').innerText = p.status;
+            const btn = document.getElementById('btn-resgatar');
+            btn.innerText = p.status === 'Indisponível' ? "INDISPONÍVEL" : "RESGATAR AGORA";
+            btn.disabled = p.status === 'Indisponível';
+            btn.style.opacity = p.status === 'Indisponível' ? "0.5" : "1";
+            navigateTo('product-page');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = "Autenticando...";
+            btn.disabled = true;
+            setTimeout(() => {
+                state.isLoggedIn = true;
+                btn.innerText = "Entrar";
+                btn.disabled = false;
+                showToast("Login realizado com sucesso!", "success");
+                updateAuthUI();
+                navigateTo('home');
+            }, 1500);
+        }
+
+        function updateAuthUI() {
+            const authBtn = document.getElementById('auth-btn');
+            authBtn.innerText = state.isLoggedIn ? "Perfil" : "Entrar";
+            authBtn.onclick = () => state.isLoggedIn ? navigateTo('dashboard') : navigateTo('login-page');
+        }
+
+        function logout() {
+            state.isLoggedIn = false;
+            showToast("Sessão encerrada", "info");
+            updateAuthUI();
+            navigateTo('home');
+        }
+
+        window.onload = () => {
+            updateAuthUI();
+            renderProducts();
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>
